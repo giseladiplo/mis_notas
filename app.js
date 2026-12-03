@@ -178,7 +178,7 @@
       label.style.background = color.hex;
       label.title = color.label;
       const radio = document.createElement('input'); radio.type = 'radio'; radio.name = 'note-color'; radio.value = color.id; radio.checked = color.id === selected; radio.setAttribute('aria-label', color.label);
-      radio.addEventListener('change', () => el['color-options'].querySelectorAll('.color-choice').forEach(item => item.classList.toggle('selected', item.contains(radio)));
+      radio.addEventListener('change', () => el['color-options'].querySelectorAll('.color-choice').forEach(item => item.classList.toggle('selected', item.contains(radio))));
       label.append(radio); el['color-options'].append(label);
       if (index === 0) radio.tabIndex = 0;
     });
