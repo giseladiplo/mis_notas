@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>Mis notas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">TU TABLERO PERSONAL</p>
+        <h1>Mis notas <span aria-hidden="true">✳</span></h1>
+        <p class="subtitle">Ideas, pendientes y recordatorios a la vista.</p>
+      </div>
+      <div class="header-actions">
+        <button id="new-note" class="button button-primary" type="button">＋ Nueva nota</button>
+        <button id="save-git" class="button button-save" type="button">Guardar (git)</button>
+      </div>
+    </header>
+
+    <section class="status-row" aria-live="polite">
+      <span id="status-dot" class="status-dot"></span>
+      <p id="status-text">Conectando con GitHub…</p>
+      <span id="readonly-note" class="readonly-note" hidden>Modo lectura: cargá tu token para guardar en git</span>
+    </section>
+
+    <section id="config-panel" class="config-panel" hidden aria-labelledby="config-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">CONFIGURACIÓN DE GITHUB</p>
+          <h2 id="config-title">Conectá tu repositorio</h2>
+        </div>
+        <button id="close-config" class="icon-button" type="button" aria-label="Cerrar configuración">×</button>
+      </div>
+      <p class="panel-intro">El usuario y el repositorio se completan desde la dirección de GitHub Pages cuando se puede. Revisalos y agregá un token para guardar.</p>
+      <div class="config-grid">
+        <label>Usuario de GitHub<input id="config-owner" autocomplete="off" placeholder="tu-usuario"></label>
+        <label>Repositorio<input id="config-repo" autocomplete="off" placeholder="mis-notas"></label>
+        <label>Rama de datos<input id="config-branch" autocomplete="off" value="data"></label>
+        <label>Ruta del JSON<input id="config-path" autocomplete="off" value="data/datos.json"></label>
+        <label class="token-field">Token fine-grained<input id="config-token" type="password" autocomplete="new-password" placeholder="Pegá el token; no se vuelve a mostrar"></label>
+      </div>
+      <p id="token-saved" class="token-saved" hidden>Hay un token guardado en este navegador. Por seguridad no se muestra.</p>
+      <div class="panel-actions">
+        <button id="forget-token" class="button button-quiet" type="button">Olvidar token</button>
+        <button id="save-config" class="button button-primary" type="button">Guardar configuración</button>
+      </div>
+      <p class="fine-print">El token se guarda solo en este navegador. Usá un token fine-grained, limitado a este repositorio, con vencimiento y permiso Contents: Read and write.</p>
+    </section>
+
+    <section id="editor" class="editor" hidden aria-labelledby="editor-title">
+      <div class="editor-heading">
+        <h2 id="editor-title">Nueva nota</h2>
+        <button id="close-editor" class="icon-button" type="button" aria-label="Cerrar editor">×</button>
+      </div>
+      <form id="note-form">
+        <input id="note-id" type="hidden">
+        <label>Título<input id="note-title" maxlength="100" required placeholder="Por ejemplo: Ideas para el finde"></label>
+        <label>Texto<textarea id="note-text" rows="4" maxlength="2000" placeholder="Escribí tu nota…"></textarea></label>
+        <fieldset class="color-fieldset">
+          <legend>Color</legend>
+          <div id="color-options" class="color-options"></div>
+        </fieldset>
+        <div class="editor-actions">
+          <button id="cancel-edit" class="button button-quiet" type="button">Cancelar</button>
+          <button class="button button-primary" type="submit">Guardar nota</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="board" class="board" aria-label="Tablero de notas"></section>
+    <section id="empty-state" class="empty-state" hidden>
+      <span class="empty-icon" aria-hidden="true">✎</span>
+      <h2>Tu tablero está vacío</h2>
+      <p>Creá una nota para empezar a llenarlo de ideas.</p>
+      <button id="empty-new-note" class="button button-primary" type="button">＋ Crear primera nota</button>
+    </section>
+    <footer><span>Los cambios se guardan como borrador en este equipo.</span><span id="note-count"></span></footer>
+  </main>
+
+  <dialog id="draft-dialog" class="confirm-dialog">
+    <form method="dialog">
+      <p class="eyebrow">BORRADOR EN ESTE EQUIPO</p>
+      <h2>Hay cambios sin subir</h2>
+      <p>¿Querés recuperar el borrador o descartarlo y cargar lo que está en GitHub?</p>
+      <div class="dialog-actions">
+        <button id="discard-draft" class="button button-quiet" value="discard">Descartar borrador</button>
+        <button id="recover-draft" class="button button-primary" value="recover">Recuperar cambios</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="message-dialog" class="confirm-dialog">
+    <form method="dialog">
+      <h2 id="message-title">Aviso</h2>
+      <p id="message-body"></p>
+      <div class="dialog-actions" id="message-actions">
+        <button class="button button-primary" value="ok">Entendido</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
