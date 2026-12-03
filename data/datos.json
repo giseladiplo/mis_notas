@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "f872be62-9346-4cda-b3b2-e81043c9f700",
+    "title": "Miercoles",
+    "text": "Llevar a delfi al cumple",
+    "color": "blue",
+    "createdAt": "2026-12-03T23:05:21.867Z",
+    "updatedAt": "2026-12-03T23:05:21.867Z"
+  },
+  {
+    "id": "b8306307-9fb0-4bc6-b52f-420e643a455b",
+    "title": "Martes",
+    "text": "Comprar tomates",
+    "color": "yellow",
+    "createdAt": "2026-12-03T23:04:56.630Z",
+    "updatedAt": "2026-12-03T23:04:56.630Z"
+  }
+]
